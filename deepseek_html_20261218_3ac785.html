@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Dubraaks — Not another estate agent. A different way to find your next chapter." />
+<title>Dubraaks — A different way to find your next chapter</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================
+   1. TOKENS — TERRA COTTA REBRAND
+   ============================================ */
+:root {
+  --charcoal: #1A1A1A;
+  --offwhite: #F5F2ED;
+  --accent: #E85D3F;
+  --accent-hover: #D14A2E;
+  --accent-pale: #F7DDD3;
+  --white: #FFFFFF;
+  --muted: #6B6B6B;
+  --border: #1A1A1A;
+
+  --margin: 80px;
+  --gutter: 24px;
+  --section-y: 160px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   2. RESET
+   ============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--offwhite);
+  color: var(--charcoal);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Hide native cursor only when custom cursor active */
+body.custom-cursor { cursor: none; }
+body.custom-cursor a,
+body.custom-cursor button { cursor: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input { font: inherit; }
+ul { list-style: none; }
+
+::selection { background: var(--accent); color: var(--white); }
+
+/* ============================================
+   3. PRELOADER
+   ============================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--charcoal);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.hidden { opacity: 0; visibility: hidden; }
+
+.preloader-logo {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 56px;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.preloader-logo span {
+  display: inline-block;
+  animation: preloaderSlide 0.8s var(--ease-out) both;
+}
+
+.preloader-logo span:nth-child(1) { animation-delay: 0s; }
+.preloader-logo span:nth-child(2) { animation-delay: 0.06s; }
+.preloader-logo span:nth-child(3) { animation-delay: 0.12s; }
+.preloader-logo span:nth-child(4) { animation-delay: 0.18s; }
+.preloader-logo span:nth-child(5) { animation-delay: 0.24s; }
+.preloader-logo span:nth-child(6) { animation-delay: 0.30s; }
+.preloader-logo span:nth-child(7) { animation-delay: 0.36s; }
+.preloader-logo span:nth-child(8) { animation-delay: 0.42s; }
+
+@keyframes preloaderSlide {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ============================================
+   4. SCROLL PROGRESS
+   ============================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  z-index: 1000;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+/* ============================================
+   5. CUSTOM CURSOR (desktop only)
+   ============================================ */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor.active { opacity: 1; }
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.cursor-ring.hover {
+  width: 64px;
+  height: 64px;
+  background: rgba(232, 93, 63, 0.12);
+}
+
+.cursor-ring.hover-text {
+  width: 88px;
+  height: 88px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Only show custom cursor on hover-capable desktop */
+@media (hover: none) or (pointer: coarse) or (max-width: 1199px) {
+  .cursor { display: none !important; }
+}
+
+/* ============================================
+   6. LAYOUT
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+.section { padding: var(--section-y) 0; }
+
+/* ============================================
+   7. TYPOGRAPHY
+   ============================================ */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display-xl {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(56px, 12.5vw, 180px);
+  line-height: 0.89;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.display-l {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.display-m {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(32px, 3.9vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.heading-m {
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.19;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.heading-s {
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.body-l { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.5; }
+.body-m { font-size: 16px; line-height: 1.63; }
+.body-s { font-size: 14px; line-height: 1.5; }
+
+/* Word-split reveal for headings */
+.split .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+
+.split .word-inner {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.split.in-view .word-inner {
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* ============================================
+   8. BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 32px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--accent);
+  color: var(--white);
+  border-radius: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-lg { height: 64px; padding: 0 40px; font-size: 18px; }
+.btn-sm { height: 40px; padding: 0 20px; font-size: 14px; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
+}
+
+.btn-outline:hover { background: var(--charcoal); color: var(--white); }
+
+/* ============================================
+   9. NAV
+   ============================================ */
+.nav {
+  position: fixed;
+  top: 3px; left: 0; right: 0;
+  z-index: 100;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  transition: background 0.25s ease;
+}
+
+.nav.scrolled { background: var(--charcoal); }
+
+.nav-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-toggle {
+  display: none;
+  width: 28px;
+  height: 28px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============================================
+   10. HERO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 900px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2880&q=80');
+  background-size: cover;
+  background-position: 50% 60%;
+  animation: heroZoom 8s ease-out forwards;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.0); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26,26,26,0.90) 0%,
+    rgba(26,26,26,0.50) 35%,
+    rgba(26,26,26,0.05) 70%,
+    transparent 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--margin) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-content > * { max-width: 820px; }
+
+.hero-headline {
+  color: var(--white);
+  clip-path: inset(100% 0 0 0);
+  animation: clipReveal 700ms var(--ease-out) 200ms forwards;
+}
+
+@keyframes clipReveal { to { clip-path: inset(0 0 0 0); } }
+
+.hero-subhead { color: rgba(255,255,255,0.9); max-width: 480px; }
+.hero-cta { align-self: flex-start; }
+
+/* ============================================
+   11. MARQUEE
+   ============================================ */
+.marquee {
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 24px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--charcoal);
+  border-bottom: 1px solid var(--charcoal);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(20px, 2.2vw, 32px);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee-content span { display: inline-flex; align-items: center; gap: 48px; }
+.marquee-content span::after { content: '✦'; color: var(--accent); font-size: 0.6em; }
+
+/* ============================================
+   12. MANIFESTO
+   ============================================ */
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.manifesto-body { padding-top: 120px; max-width: 520px; }
+
+/* ============================================
+   13. STATS
+   ============================================ */
+.stats {
+  padding: 96px 0;
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  border-left: 1px solid var(--accent);
+}
+
+.stat-number {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(48px, 5vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  max-width: 200px;
+}
+
+/* ============================================
+   14. PROPERTIES
+   ============================================ */
+.properties-header,
+.hiw-header,
+.difference-header {
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.property-card {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+}
+
+.property-card-lg { aspect-ratio: 736 / 520; }
+.property-card-sm-col { display: flex; flex-direction: column; gap: var(--gutter); }
+.property-card-sm { aspect-ratio: 520 / 248; }
+
+.property-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.property-card:hover img { transform: scale(1.06); }
+
+.property-card-strip {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 20px;
+  background: rgba(26,26,26,0.85);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.property-card-meta { font-size: 14px; color: rgba(255,255,255,0.8); }
+
+/* ============================================
+   15. AREAS
+   ============================================ */
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+}
+
+.area-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: block;
+  background: var(--charcoal);
+}
+
+.area-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.area-card:hover img { transform: scale(1.08); }
+
+.area-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(26,26,26,0.9) 100%);
+  pointer-events: none;
+}
+
+.area-info {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 2;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.area-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(24px, 2vw, 32px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.area-count { font-size: 14px; color: rgba(255,255,255,0.85); }
+
+/* ============================================
+   16. CTA MID
+   ============================================ */
+.cta-mid {
+  position: relative;
+  padding: var(--section-y) 0;
+  overflow: hidden;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: -10% 0;
+  background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=2880&q=80');
+  background-size: cover;
+  background-position: 50% 50%;
+  will-change: transform;
+}
+
+.cta-overlay { position: absolute; inset: 0; background: rgba(26,26,26,0.72); }
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
+  text-align: center;
+}
+
+.cta-content .display-m { color: var(--white); }
+.cta-content .body-l { color: rgba(255,255,255,0.9); }
+
+/* ============================================
+   17. HOW IT WORKS
+   ============================================ */
+.hiw-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.hiw-connector {
+  position: absolute;
+  top: 72px;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--charcoal);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.9s ease-out;
+}
+
+.hiw-row.in-view .hiw-connector { transform: scaleX(1); }
+
+.hiw-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 24px;
+}
+
+.hiw-number {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 96px;
+  line-height: 96px;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--charcoal);
+  letter-spacing: -0.03em;
+  transition: transform 0.4s ease;
+}
+
+.hiw-row.in-view .hiw-number { transform: scale(1.05); }
+.hiw-row.in-view .hiw-step:nth-child(2) .hiw-number { transition-delay: 100ms; }
+.hiw-row.in-view .hiw-step:nth-child(3) .hiw-number { transition-delay: 200ms; }
+
+.hiw-body { max-width: 340px; }
+
+/* ============================================
+   18. SERVICES
+   ============================================ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--charcoal);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.service-card:hover { transform: translateY(-6px); }
+
+.service-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  position: relative;
+}
+
+.service-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.service-card:hover .service-img img { transform: scale(1.06); }
+
+.service-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.service-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.service-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.service-link {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.service-card:hover .service-link { color: var(--accent); gap: 10px; }
+
+/* ============================================
+   19. TESTIMONIAL
+   ============================================ */
+.testimonial {
+  position: relative;
+  padding: var(--section-y) 0;
+  overflow: hidden;
+}
+
+.testimonial-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=2880&q=80');
+  background-size: cover;
+  background-position: 50% 50%;
+  will-change: transform;
+}
+
+.testimonial-overlay { position: absolute; inset: 0; background: rgba(26,26,26,0.70); }
+
+.testimonial-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.testimonial-quote {
+  color: var(--white);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: letter-spacing 0.7s ease;
+}
+
+.testimonial-content.in-view .testimonial-quote { letter-spacing: 0.01em; }
+
+.testimonial-attr { color: var(--accent); align-self: flex-start; }
+
+/* ============================================
+   20. DIFFERENCE
+   ============================================ */
+.difference-grid { display: grid; grid-template-columns: 1fr 1fr; }
+
+.difference-cell {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.difference-cell::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--charcoal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease-out;
+}
+
+.difference-grid.in-view .difference-cell::before { transform: scaleX(1); }
+.difference-grid.in-view .difference-cell:nth-child(2)::before { transition-delay: 120ms; }
+.difference-grid.in-view .difference-cell:nth-child(3)::before { transition-delay: 240ms; }
+.difference-grid.in-view .difference-cell:nth-child(4)::before { transition-delay: 360ms; }
+
+.difference-cell:nth-child(odd)::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 1px;
+  background: var(--charcoal);
+}
+
+/* ============================================
+   21. TEAM
+   ============================================ */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.team-img {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  position: relative;
+  background: var(--charcoal);
+  border: 1px solid var(--charcoal);
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 0.5s ease, transform 0.6s ease;
+}
+
+.team-card:hover .team-img img {
+  filter: grayscale(0);
+  transform: scale(1.03);
+}
+
+.team-info { display: flex; flex-direction: column; gap: 4px; }
+
+.team-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.team-role { font-size: 14px; color: var(--muted); }
+
+/* ============================================
+   22. JOURNAL
+   ============================================ */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.journal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.journal-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--charcoal);
+  border: 1px solid var(--charcoal);
+}
+
+.journal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.journal-card:hover .journal-img img { transform: scale(1.06); }
+
+.journal-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journal-meta .category { color: var(--accent); }
+
+.journal-title {
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.journal-card:hover .journal-title { color: var(--accent); }
+
+.journal-excerpt { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* ============================================
+   23. FAQ
+   ============================================ */
+.faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+  border-top: 1px solid var(--charcoal);
+}
+
+.faq-item { border-bottom: 1px solid var(--charcoal); }
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0;
+  text-align: left;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--charcoal);
+  transition: color 0.2s ease;
+}
+
+.faq-q:hover { color: var(--accent); }
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.faq-icon::before { width: 14px; height: 1.5px; }
+.faq-icon::after { width: 1.5px; height: 14px; transition: transform 0.4s var(--ease-out); }
+
+.faq-item.open .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item.open .faq-icon { color: var(--accent); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease-out);
+  font-size: 16px;
+  line-height: 1.63;
+  color: var(--muted);
+}
+
+.faq-a-inner { padding-bottom: 28px; max-width: 720px; }
+
+/* ============================================
+   24. SOFT CTA
+   ============================================ */
+.soft-cta {
+  background: var(--accent);
+  padding: var(--section-y) 0;
+  animation: softPulse 4s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { background: var(--accent); }
+  50% { background: #EE6A4C; }
+}
+
+.soft-cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+}
+
+.soft-cta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.soft-cta-headline { color: var(--white); }
+.soft-cta-sub { color: rgba(255,255,255,0.9); max-width: 520px; }
+
+.soft-cta-form { display: flex; height: 56px; }
+
+.soft-cta-form input {
+  width: 360px;
+  height: 100%;
+  padding: 0 20px;
+  background: var(--white);
+  border: 1px solid var(--charcoal);
+  border-right: none;
+  outline: none;
+  color: var(--charcoal);
+}
+
+.soft-cta-form input::placeholder { color: var(--muted); }
+
+.soft-cta-form button {
+  height: 100%;
+  padding: 0 28px;
+  background: var(--charcoal);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.soft-cta-form button:hover { background: #000; }
+
+/* ============================================
+   25. FOOTER
+   ============================================ */
+.footer {
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 120px var(--margin) 0;
+  overflow: hidden;
+}
+
+.footer-inner { max-width: 1440px; margin: 0 auto; }
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  padding-bottom: 96px;
+}
+
+.footer-col { display: flex; flex-direction: column; gap: 12px; }
+.footer-col .eyebrow { color: var(--accent); }
+
+.footer-col a {
+  color: rgba(255,255,255,0.8);
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover { color: var(--accent); }
+
+.footer-wordmark {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 200px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  transform: translateY(100px);
+  transition: transform 0.8s ease-out;
+  user-select: none;
+}
+
+.footer-wordmark.in-view { transform: translateY(40px); }
+
+/* ============================================
+   26. BACK TO TOP
+   ============================================ */
+.back-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background: var(--charcoal);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-top:hover { background: var(--accent); }
+
+/* ============================================
+   27. REVEAL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-stagger.in-view > * { opacity: 1; transform: translateY(0); }
+.reveal-stagger.in-view > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.in-view > *:nth-child(2) { transition-delay: 150ms; }
+.reveal-stagger.in-view > *:nth-child(3) { transition-delay: 300ms; }
+.reveal-stagger.in-view > *:nth-child(4) { transition-delay: 450ms; }
+
+/* ============================================
+   28. TABLET
+   ============================================ */
+@media (max-width: 1199px) {
+  :root { --margin: 40px; --gutter: 20px; --section-y: 96px; }
+
+  .hero { min-height: 1024px; }
+  .hero-content { padding: 0 var(--margin) 64px; }
+  .hero-content > * { max-width: 688px; }
+  .hero-subhead { max-width: 400px; }
+
+  .manifesto-grid { grid-template-columns: 1fr; gap: 32px; }
+  .manifesto-body { padding-top: 0; max-width: 560px; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+
+  .properties-grid { grid-template-columns: 1fr; }
+  .property-card-lg { aspect-ratio: 688 / 480; }
+  .property-card-sm { aspect-ratio: 688 / 232; }
+
+  .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  .area-card { aspect-ratio: 4 / 5; }
+
+  .cta-content { max-width: 600px; }
+
+  .hiw-row { grid-template-columns: 1fr; gap: 48px; }
+  .hiw-connector { display: none; }
+  .hiw-number { font-size: 64px; line-height: 64px; }
+  .hiw-body { max-width: 100%; }
+  .hiw-step { padding-right: 0; }
+
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { flex-direction: row; }
+  .service-img { flex: 0 0 40%; aspect-ratio: auto; min-height: 220px; }
+
+  .difference-grid { grid-template-columns: 1fr; }
+  .difference-cell { padding: 24px; }
+  .difference-cell:nth-child(odd)::after { display: none; }
+
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .journal-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .soft-cta-inner { flex-direction: column; align-items: flex-start; gap: 32px; }
+
+  .footer-cols { grid-template-columns: 1fr; gap: 48px; padding-bottom: 64px; }
+  .footer-wordmark { font-size: 140px; }
+}
+
+/* ============================================
+   29. MOBILE
+   ============================================ */
+@media (max-width: 767px) {
+  :root { --margin: 20px; --gutter: 16px; --section-y: 64px; }
+
+  .preloader-logo { font-size: 32px; }
+
+  .nav { height: 64px; }
+  .nav-logo { font-size: 18px; }
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: var(--charcoal);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px var(--margin) 32px;
+    gap: 20px;
+    transform: translateY(-120%);
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a { font-size: 16px; }
+  .nav-links .btn-sm { width: 100%; }
+
+  .hero { min-height: 720px; }
+  .hero-content { padding: 0 var(--margin) 48px; }
+  .hero-content > * { max-width: 100%; }
+  .hero-cta { width: 100%; justify-content: center; }
+
+  .marquee-content { font-size: 20px; gap: 24px; }
+  .marquee-content span { gap: 24px; }
+
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .stat { padding-left: 12px; }
+  .stat-number { font-size: 48px; }
+  .stat-label { font-size: 12px; }
+
+  .properties-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 calc(var(--margin) * -1);
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+    scrollbar-width: none;
+  }
+  .properties-grid::-webkit-scrollbar { display: none; }
+
+  .property-card-sm-col { flex-direction: row; gap: 16px; }
+  .properties-grid > *,
+  .property-card-sm-col > * { flex: 0 0 335px; scroll-snap-align: start; }
+  .property-card-lg,
+  .property-card-sm { aspect-ratio: 335 / 420; }
+
+  .areas-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .area-card { aspect-ratio: 3 / 4; }
+  .area-info { left: 16px; right: 16px; bottom: 16px; }
+  .area-name { font-size: 20px; }
+
+  .cta-bg { display: none; }
+  .cta-mid { background: var(--charcoal); }
+  .cta-overlay { display: none; }
+  .cta-content { gap: 24px; }
+
+  .service-card { flex-direction: column; }
+  .service-img { aspect-ratio: 4 / 3; min-height: 0; }
+
+  .team-grid,
+  .journal-grid { grid-template-columns: 1fr; }
+
+  .faq-q { padding: 22px 0; font-size: 18px; }
+
+  .soft-cta-form { flex-direction: column; height: auto; gap: 12px; }
+  .soft-cta-form input { width: 100%; border-right: 1px solid var(--charcoal); height: 56px; }
+  .soft-cta-form button { width: 100%; padding: 16px 0; height: 56px; }
+
+  .footer { padding-top: 64px; }
+  .footer-cols { gap: 40px; padding-bottom: 48px; }
+  .footer-wordmark { font-size: 56px; letter-spacing: -0.04em; transform: translateY(40px); }
+  .footer-wordmark.in-view { transform: translateY(16px); }
+
+  .back-top { bottom: 16px; right: 16px; width: 48px; height: 48px; }
+}
+
+/* ============================================
+   30. REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-headline { clip-path: inset(0 0 0 0) !important; }
+  .hero-bg { animation: none !important; }
+  .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
+  .split .word-inner { transform: none !important; }
+  .soft-cta { animation: none !important; }
+  .marquee-track { animation: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-logo">
+    <span>D</span><span>U</span><span>B</span><span>R</span><span>A</span><span>A</span><span>K</span><span>S</span>
+  </div>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Dubraaks</a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#properties">Properties</a>
+      <a href="#how">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#difference">About</a>
+      <a href="#contact" class="btn btn-sm magnetic">Get in Touch</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ S01 HERO ============ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1 class="display-xl hero-headline">Dubraaks</h1>
+    <p class="body-l hero-subhead">Not another estate agent. A different way to find your next chapter.</p>
+    <a href="#properties" class="btn btn-lg hero-cta magnetic">See What's Possible →</a>
+  </div>
+</section>
+
+<!-- ============ S02 MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-content">
+      <span>Now viewing</span><span>Manchester</span><span>Leeds</span><span>Bristol</span><span>Liverpool</span><span>First-time buyers welcome</span><span>Honest fees</span><span>Human service</span>
+    </div>
+    <div class="marquee-content">
+      <span>Now viewing</span><span>Manchester</span><span>Leeds</span><span>Bristol</span><span>Liverpool</span><span>First-time buyers welcome</span><span>Honest fees</span><span>Human service</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ S03 MANIFESTO ============ -->
+<section class="section" aria-label="Manifesto">
+  <div class="container">
+    <div class="manifesto-grid">
+      <h2 class="display-m manifesto-quote reveal">Most agents sell you a house. We help you find where your life happens next.</h2>
+      <p class="body-m manifesto-body reveal">
+        The UK property market is noisy. Listings blur into one another. Dubraaks exists to cut through that. We don't do pushy. We don't do generic. We do sharp, honest, and occasionally unexpected. Whether it's a first flat, a forever home, or something in between — we'll tell you what you need to hear, not what you want to.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S04 STATS ============ -->
+<section class="stats" aria-label="By the numbers">
+  <div class="container">
+    <div class="stats-grid reveal-stagger">
+      <div class="stat">
+        <div class="stat-number" data-count="240" data-suffix="+">0</div>
+        <div class="stat-label">Homes sold across the North and South West</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="98" data-suffix="%">0</div>
+        <div class="stat-label">Clients who'd recommend us to a friend</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="12" data-suffix="yrs">0</div>
+        <div class="stat-label">Quietly getting on with it since 2012</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="3" data-suffix="">0</div>
+        <div class="stat-label">Cities. Real local knowledge, not Google Maps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S05 PROPERTIES ============ -->
+<section class="section" id="properties" aria-label="Featured properties">
+  <div class="container">
+    <div class="properties-header reveal">
+      <span class="eyebrow">What's on the market</span>
+      <h2 class="display-l split">Fresh on the market.</h2>
+    </div>
+
+    <div class="properties-grid reveal-stagger">
+      <a href="#" class="property-card property-card-lg" aria-label="The Light-Filled One, 2 bed in Manchester, £285,000">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1472&q=80" alt="Bright modern living room with natural light" loading="lazy" />
+        <div class="property-card-strip">
+          <span class="heading-s">The Light-Filled One</span>
+          <span class="property-card-meta">2 bed · Manchester · £285,000</span>
+        </div>
+      </a>
+
+      <div class="property-card-sm-col">
+        <a href="#" class="property-card property-card-sm" aria-label="The Blank Canvas, 3 bed in Leeds, £340,000">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1040&q=80" alt="Empty room with wooden floor and white walls" loading="lazy" />
+          <div class="property-card-strip">
+            <span class="heading-s">The Blank Canvas</span>
+            <span class="property-card-meta">3 bed · Leeds · £340,000</span>
+          </div>
+        </a>
+        <a href="#" class="property-card property-card-sm" aria-label="The Quiet Corner, 1 bed in Bristol, £210,000">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1040&q=80" alt="Cosy apartment interior with soft lighting" loading="lazy" />
+          <div class="property-card-strip">
+            <span class="heading-s">The Quiet Corner</span>
+            <span class="property-card-meta">1 bed · Bristol · £210,000</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S06 AREAS ============ -->
+<section class="section" aria-label="Areas we cover">
+  <div class="container">
+    <div class="properties-header reveal">
+      <span class="eyebrow">Areas we cover</span>
+      <h2 class="display-l split">Where we know every street.</h2>
+    </div>
+
+    <div class="areas-grid reveal-stagger">
+      <a href="#" class="area-card" aria-label="Manchester">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80" alt="Manchester cityscape" loading="lazy" />
+        <div class="area-info">
+          <span class="area-name">Manchester</span>
+          <span class="area-count">84 live listings</span>
+        </div>
+      </a>
+      <a href="#" class="area-card" aria-label="Leeds">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80" alt="Leeds street" loading="lazy" />
+        <div class="area-info">
+          <span class="area-name">Leeds</span>
+          <span class="area-count">62 live listings</span>
+        </div>
+      </a>
+      <a href="#" class="area-card" aria-label="Bristol">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="Bristol terrace" loading="lazy" />
+        <div class="area-info">
+          <span class="area-name">Bristol</span>
+          <span class="area-count">47 live listings</span>
+        </div>
+      </a>
+      <a href="#" class="area-card" aria-label="Liverpool">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80" alt="Liverpool architecture" loading="lazy" />
+        <div class="area-info">
+          <span class="area-name">Liverpool</span>
+          <span class="area-count">39 live listings</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S07 CTA MID ============ -->
+<section class="cta-mid" aria-label="Call to action">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="cta-overlay" aria-hidden="true"></div>
+  <div class="cta-content reveal">
+    <h2 class="display-m">Your home. Your rules. Your next move.</h2>
+    <p class="body-l">Tell us what you're actually looking for. Not a filtered search — a real conversation.</p>
+    <a href="#contact" class="btn btn-lg magnetic">Start the Conversation →</a>
+  </div>
+</section>
+
+<!-- ============ S08 HOW IT WORKS ============ -->
+<section class="section" id="how" aria-label="How it works">
+  <div class="container">
+    <div class="hiw-header reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="display-l split">Three steps. No drama.</h2>
+    </div>
+    <div class="hiw-row" id="hiwRow">
+      <div class="hiw-connector" aria-hidden="true"></div>
+      <div class="hiw-step">
+        <div class="hiw-number">01</div>
+        <h3 class="heading-m">Tell Us What You Want</h3>
+        <p class="body-m hiw-body">Not a form with 47 filters. A conversation. We listen first.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-number">02</div>
+        <h3 class="heading-m">We Curate, You Choose</h3>
+        <p class="body-m hiw-body">We send you properties that actually match. No spam, no wasted viewings.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-number">03</div>
+        <h3 class="heading-m">Move In, Move On</h3>
+        <p class="body-m hiw-body">We handle the paperwork, the chasing, the awkward bits. You get the keys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S09 SERVICES ============ -->
+<section class="section" id="services" aria-label="Services">
+  <div class="container">
+    <div class="hiw-header reveal">
+      <span class="eyebrow">What we do</span>
+      <h2 class="display-l split">Three ways to work with us.</h2>
+    </div>
+    <div class="services-grid reveal-stagger">
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="House keys on a table" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="service-tag">01 / Buy</span>
+          <h3 class="service-title">Find the one.</h3>
+          <p class="body-m">We scout, filter, and shortlist. You view only the properties that actually fit — not twenty that look good in photos.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" alt="Semi-detached house exterior" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="service-tag">02 / Sell</span>
+          <h3 class="service-title">Get it moved.</h3>
+          <p class="body-m">Honest pricing, sharp photography, and marketing that doesn't insult your intelligence. We sell homes, not dreams.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Apartment interior with sofa" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="service-tag">03 / Rent</span>
+          <h3 class="service-title">Live well, rent smart.</h3>
+          <p class="body-m">Long lets, short lets, and the occasional difficult landlord. We keep it clean and keep it fair.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S10 TESTIMONIAL ============ -->
+<section class="testimonial" aria-label="Testimonial">
+  <div class="testimonial-bg" aria-hidden="true"></div>
+  <div class="testimonial-overlay" aria-hidden="true"></div>
+  <div class="testimonial-content" id="testimonialContent">
+    <blockquote class="testimonial-quote">"They didn't try to sell me a dream. They found me a home. There's a difference."</blockquote>
+    <p class="eyebrow testimonial-attr">— Sarah M., First-Time Buyer, Manchester</p>
+  </div>
+</section>
+
+<!-- ============ S11 DIFFERENCE ============ -->
+<section class="section" id="difference" aria-label="The Dubraaks difference">
+  <div class="container">
+    <div class="difference-header reveal">
+      <span class="eyebrow">The Dubraaks difference</span>
+      <h2 class="display-l split">Why people actually stay in touch.</h2>
+    </div>
+    <div class="difference-grid" id="differenceGrid">
+      <div class="difference-cell">
+        <h3 class="heading-s">No Pushy Sales Calls.</h3>
+        <p class="body-m">Ever. We'll email. You reply when you're ready.</p>
+      </div>
+      <div class="difference-cell">
+        <h3 class="heading-s">Local Knowledge, Not Google Knowledge.</h3>
+        <p class="body-m">We know which streets flood, which schools are oversubscribed, and which cafés are actually good.</p>
+      </div>
+      <div class="difference-cell">
+        <h3 class="heading-s">Honest Pricing.</h3>
+        <p class="body-m">Our fees are on the website. No "call for a quote" nonsense.</p>
+      </div>
+      <div class="difference-cell">
+        <h3 class="heading-s">We Answer Our Phones.</h3>
+        <p class="body-m">Radical, we know. But when you call Dubraaks, a human picks up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S12 TEAM ============ -->
+<section class="section" aria-label="Team">
+  <div class="container">
+    <div class="hiw-header reveal">
+      <span class="eyebrow">The humans</span>
+      <h2 class="display-l split">Real people. Real phones.</h2>
+    </div>
+    <div class="team-grid reveal-stagger">
+      <div class="team-card">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Portrait of Marcus" loading="lazy" />
+        </div>
+        <div class="team-info">
+          <span class="team-name">Marcus Hale</span>
+          <span class="team-role">Founder · Manchester</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80" alt="Portrait of Priya" loading="lazy" />
+        </div>
+        <div class="team-info">
+          <span class="team-name">Priya Shah</span>
+          <span class="team-role">Lead Negotiator · Leeds</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80" alt="Portrait of Ellen" loading="lazy" />
+        </div>
+        <div class="team-info">
+          <span class="team-name">Ellen Marsh</span>
+          <span class="team-role">Buyer's Agent · Bristol</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S13 JOURNAL ============ -->
+<section class="section" aria-label="Journal">
+  <div class="container">
+    <div class="hiw-header reveal">
+      <span class="eyebrow">Journal</span>
+      <h2 class="display-l split">Notes from the market.</h2>
+    </div>
+    <div class="journal-grid reveal-stagger">
+      <article class="journal-card">
+        <div class="journal-img">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern home exterior" loading="lazy" />
+        </div>
+        <div class="journal-meta">
+          <span class="category">Market</span>
+          <span>·</span>
+          <span>6 min read</span>
+        </div>
+        <h3 class="journal-title">What "fixer-upper" actually means in 2024</h3>
+        <p class="journal-excerpt">The gap between "needs a little love" and "needs a structural engineer" has never been wider. Here's how to read between the lines.</p>
+      </article>
+      <article class="journal-card">
+        <div class="journal-img">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Empty room" loading="lazy" />
+        </div>
+        <div class="journal-meta">
+          <span class="category">First-time buyers</span>
+          <span>·</span>
+          <span>4 min read</span>
+        </div>
+        <h3 class="journal-title">The £5k you didn't know you needed</h3>
+        <p class="journal-excerpt">Most first-time buyer guides talk about deposits. Almost none talk about the £5k of "small" costs that show up on the day.</p>
+      </article>
+      <article class="journal-card">
+        <div class="journal-img">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Interior with light" loading="lazy" />
+        </div>
+        <div class="journal-meta">
+          <span class="category">Local</span>
+          <span>·</span>
+          <span>5 min read</span>
+        </div>
+        <h3 class="journal-title">Manchester's best-kept streets (for now)</h3>
+        <p class="journal-excerpt">Four streets in South Manchester that haven't quite been discovered yet — and the café that'll tip them over the edge.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S14 FAQ ============ -->
+<section class="section" aria-label="FAQ">
+  <div class="container">
+    <div class="hiw-header reveal" style="text-align:center; align-items:center;">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="display-l split">Good questions. Straight answers.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>How much do you charge?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">For sales: 1.2% + VAT, payable on completion. For lettings: a fixed fee per tenancy, listed on our pricing page. No hidden extras, no "call for a quote".</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>Do you cover my area?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">We work across Greater Manchester, Leeds, Bristol, and Liverpool. If you're on the edge of one of those areas, get in touch — we'll tell you honestly whether we're the right fit.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>Are you a "no sale, no fee" agent?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Yes, on sales. We don't get paid until you do. For lettings, we charge a fixed upfront fee because the work happens before the tenancy starts.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>Do you do viewings on weekends?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — Saturday viewings are standard, Sundays on request. Because people who work full-time deserve to see houses too.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>What makes you different?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">We answer our phones, we don't chase you, and we'll tell you when a property is wrong for you even if it's right for our commission. That's most of it.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S15 SOFT CTA ============ -->
+<section class="soft-cta" id="contact" aria-label="Newsletter signup">
+  <div class="container">
+    <div class="soft-cta-inner reveal">
+      <div class="soft-cta-left">
+        <h2 class="display-m soft-cta-headline">Not ready to move? Stay in the loop.</h2>
+        <p class="body-m soft-cta-sub">Monthly-ish emails. New listings, market notes, and the occasional honest opinion. No spam. Unsubscribe whenever.</p>
+      </div>
+      <form class="soft-cta-form" onsubmit="event.preventDefault(); this.reset(); alert('Thanks — you\'re on the list.');">
+        <input type="email" placeholder="your@email.com" aria-label="Email address" required />
+        <button type="submit" class="magnetic">Join the List →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S16 FOOTER ============ -->
+<footer class="footer" aria-label="Footer">
+  <div class="footer-inner">
+    <div class="footer-cols reveal-stagger">
+      <div class="footer-col">
+        <span class="eyebrow">Say Hello</span>
+        <a href="mailto:hello@dubraaks.co.uk">hello@dubraaks.co.uk</a>
+        <a href="tel:+441610000000">0161 XXX XXXX</a>
+        <span class="body-m" style="color: rgba(255,255,255,0.8);">Manchester · Leeds · Bristol · Liverpool</span>
+      </div>
+      <div class="footer-col">
+        <span class="eyebrow">Navigate</span>
+        <a href="#properties">Properties</a>
+        <a href="#how">How It Works</a>
+        <a href="#services">Services</a>
+        <a href="#difference">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span class="eyebrow">Legal</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-wordmark" id="footerWordmark" aria-hidden="true">Dubraaks</div>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================
+     0. PRELOADER
+     ============================================ */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+      document.body.classList.remove('preloading');
+    }, 900);
+  });
+
+  /* ============================================
+     1. SCROLL PROGRESS BAR
+     ============================================ */
+  const progress = document.getElementById('scrollProgress');
+  const updateProgress = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? scrollTop / docHeight : 0;
+    progress.style.transform = `scaleX(${pct})`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* ============================================
+     2. NAV SCROLL STATE + MOBILE MENU
+     ============================================ */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 80);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  links.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ============================================
+     3. WORD-SPLIT FOR HEADINGS
+     ============================================ */
+  function splitWords(el) {
+    const text = el.textContent.trim();
+    const words = text.split(/\s+/);
+    el.innerHTML = words
+      .map((w, i) => `<span class="word" style="--i:${i}"><span class="word-inner">${w}</span></span>`)
+      .join(' ');
+  }
+  document.querySelectorAll('.split').forEach(splitWords);
+
+  /* ============================================
+     4. INTERSECTION OBSERVER REVEALS
+     ============================================ */
+  const revealTargets = document.querySelectorAll(
+    '.reveal, .reveal-stagger, .split, #hiwRow, #testimonialContent, #differenceGrid, #footerWordmark'
+  );
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+    );
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('in-view'));
+  }
+
+  /* ============================================
+     5. COUNT-UP STATS
+     ============================================ */
+  const counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    const countIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1600;
+          const start = performance.now();
+
+          const tick = (now) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(eased * target) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          countIO.unobserve(el);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    counters.forEach((c) => countIO.observe(c));
+  }
+
+  /* ============================================
+     6. FAQ ACCORDION
+     ============================================ */
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const btn = item.querySelector('.faq-q');
+    const answer = item.querySelector('.faq-a');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach((other) => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ============================================
+     7. PARALLAX (desktop, non-reduced-motion)
+     ============================================ */
+  const isDesktop = () => window.matchMedia('(min-width: 1200px)').matches;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const parallaxEls = document.querySelectorAll('.cta-bg, .testimonial-bg');
+  if (parallaxEls.length && !prefersReduced) {
+    let ticking = false;
+    const parallax = () => {
+      if (!isDesktop()) {
+        parallaxEls.forEach((el) => (el.style.transform = ''));
+        ticking = false;
+        return;
+      }
+      parallaxEls.forEach((el) => {
+        const parent = el.parentElement;
+        const rect = parent.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = (vh - rect.top) / (vh + rect.height);
+        if (progress >= 0 && progress <= 1) {
+          const offset = (progress - 0.5) * 80;
+          el.style.transform = `translate3d(0, ${offset}px, 0)`;
+        }
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(parallax); ticking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+  }
+
+  /* ============================================
+     8. BACK TO TOP
+     ============================================ */
+  const backTop = document.getElementById('backTop');
+  const onScrollBack = () => backTop.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', onScrollBack, { passive: true });
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ============================================
+     9. SMOOTH ANCHOR SCROLL
+     ============================================ */
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ============================================
+     10. CUSTOM CURSOR (desktop only)
+     ============================================ */
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cursorDot = document.getElementById('cursorDot');
+  const cursorRing = document.getElementById('cursorRing');
+
+  if (hasFinePointer && cursorDot && cursorRing && !prefersReduced) {
+    document.body.classList.add('custom-cursor');
+    cursorDot.classList.add('active');
+    cursorRing.classList.add('active');
+
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let ringX = mouseX, ringY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    });
+
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateRing);
+    };
+    animateRing();
+
+    /* Hover states */
+    document.querySelectorAll('a, button, .property-card, .area-card, .service-card, .journal-card, .team-card, .faq-q').forEach((el) => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+    });
+
+    document.querySelectorAll('.display-l, .display-m, .display-xl').forEach((el) => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('hover-text'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover-text'));
+    });
+  }
+
+  /* ============================================
+     11. MAGNETIC BUTTONS (desktop only)
+     ============================================ */
+  if (hasFinePointer && !prefersReduced) {
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
